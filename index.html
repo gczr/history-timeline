@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中国历史与世界历史对照时间线</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>中国历史 · 世界历史 — 对照时间线</h1>
+    <p class="subtitle">在同一时间维度下，看中国与世界如何各自前行</p>
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索历史事件或朝代...">
+        <button id="searchBtn">搜索</button>
+      </div>
+      <div class="filter-box">
+        <label for="periodFilter">时期筛选：</label>
+        <select id="periodFilter">
+          <option value="all">全部时期</option>
+          <option value="ancient">上古 (前2070–前221)</option>
+          <option value="imperial_early">帝国早期 (前221–589)</option>
+          <option value="imperial_mid">帝国中期 (581–1279)</option>
+          <option value="imperial_late">帝国晚期 (1271–1912)</option>
+          <option value="modern">近现代 (1912至今)</option>
+        </select>
+      </div>
+      <button id="resetBtn">重置视图</button>
+      <button id="toggleModeBtn">切换夜间模式</button>
+    </div>
+  </header>
+
+  <div class="timeline-wrapper">
+    <div class="timeline-header-row">
+      <div class="th-left"><h2>🇨🇳 中国历史</h2></div>
+      <div class="th-center"></div>
+      <div class="th-right"><h2>🌍 世界历史</h2></div>
+    </div>
+
+    <div class="timeline-scroll" id="timelineScroll">
+      <!-- 中心线 -->
+      <div class="center-line"></div>
+
+      <!-- 动态生成的时间线内容 -->
+      <div class="timeline-body" id="timelineBody"></div>
+    </div>
+  </div>
+
+  <!-- 详情弹窗 -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- 回到顶部 -->
+  <button class="back-to-top" id="backToTop" title="回到顶部">↑</button>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
